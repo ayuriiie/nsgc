@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nsgc moments ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Dancing+Script:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(#f8d7e9, #e0f0ff);
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: url('https://files.catbox.moe/ha7amo.png') 16 16, auto;
+    }
+
+    /* Closed Notebook */
+    .closed-book {
+      width: 380px;
+      height: 520px;
+      background: linear-gradient(#ffc1d8, #ff9ec1);
+      border-radius: 12px;
+      box-shadow: 10px 15px 30px rgba(0,0,0,0.25);
+      position: relative;
+      cursor: pointer;
+      transition: all 1.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .closed-book h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 3.1rem;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      line-height: 1.05;
+      text-shadow: 3px 3px 0 #ff69b4;
+    }
+
+    .zb1-cover {
+      position: absolute;
+      bottom: 85px;
+      width: 130px;
+      border-radius: 8px;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.25);
+    }
+
+    /* Open Book */
+    .open-book {
+      display: none;
+      width: 1080px;
+      height: 620px;
+      background: #fffaf5;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page {
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      padding: 40px 25px;     /* reduced padding */
+      overflow-y: auto;
+      background: transparent;   /* ← Changed to transparent */
+    }
+
+    .page-left { 
+      left: 0; 
+      border-radius: 20px 0 0 20px; 
+    }
+
+    .page-right { 
+      right: 0; 
+      border-radius: 0 20px 20px 0; 
+    }
+
+    .heart {
+      font-size: 3.2rem;
+      text-align: center;
+      color: #ff8ac1;
+      margin: 10px 0 8px;
+    }
+
+    .section-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.4rem;
+      color: #c36a8f;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .scrapbook-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      max-width: 480px;        /* ← Add this line */
+      margin: 0 auto;
+    }
+
+    .polaroid {
+      background: white;
+      padding: .polaroid {
+      background: white;
+      padding: 8px 8px 20px;
+      ...
+};
+      box-shadow: 6px 8px 18px rgba(0,0,0,0.12);
+      transition: 0.4s;
+      cursor: pointer;
+    }
+
+    .polaroid:hover {
+      transform: scale(1.06) rotate(2deg);
+    }
+
+    .polaroid img {
+      width: 100%;
+      max-height: 145px;        /* smaller height */
+      object-fit: cover;
+      border: 6px solid #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+    .caption {
+      text-align: center;
+      margin-top: 12px;
+      color: #c36a8f;
+      font-size: 1.15rem;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-content {
+      max-width: 720px;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Closed Pink Notebook -->
+  <div class="closed-book" id="closedBook">
+    <div>
+      <h1>nsgc moments</h1>
+      <img src="https://i.pinimg.com/originals/16/8a/bc/168abcdc633cff551c0d66da98a37a39.gif" class="zb1-cover" alt="ZB1">
+      <p style="position:absolute;bottom:40px;color:#fff;font-size:1.05rem;opacity:0.95;">click to open ♡</p>
+    </div>
+  </div>
+
+  <!-- Open Book -->
+  <div class="open-book" id="openBook">
+    <!-- Left Page -->
+    <div class="page page-left">
+      <div class="heart">♡</div>
+      <div class="section-title">nsgc</div>
+      <div class="scrapbook-grid">
+        <div class="polaroid" onclick="showPage('duosPage')">,
+
+  <img src="https://i.pinimg.com/1200x/6e/be/b6/6ebeb69334f10af2207271ba7a92f4bd.jpg" alt="">
+  <div class="caption">our duos</div>
+</div>
+        <div class="polaroid" onclick="openModal(this)">
+          <img src="https://i.pinimg.com/1200x/ff/c1/3a/ffc13a6968a004c933acf6ff113f45b2.jpg" alt="">
+          <div class="caption">members</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Page -->
+    <div class="page page-right">
+      <div class="heart">♡</div>
+      <div class="section-title">the cutest</div>
+      <div class="scrapbook-grid">
+        <div class="polaroid" onclick="openModal(this)">
+          <img src="https://i.pinimg.com/736x/1c/74/bc/1c74bc282967d88251b9e3ce70b59107.jpg" alt="">
+          <div class="caption">moments</div>
+        </div>
+        <div class="polaroid" onclick="openModal(this)">
+          <img src="https://i.pinimg.com/736x/e0/5f/e4/e05fe425710afb4744ad8b862e15ea73.jpg" alt="">
+          <div class="caption">message</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/6xxcl5.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content" onclick="closeModal()"></div>
+  </div>
+
+  <script>
+    const closed = document.getElementById('closedBook');
+    const openBook = document.getElementById('openBook');
+    const music = document.getElementById('bgMusic');
+
+    closed.addEventListener('click', () => {
+      closed.style.transform = 'scale(0.8) rotate(-10deg)';
+      closed.style.opacity = '0';
+
+      setTimeout(() => {
+        closed.style.display = 'none';
+        openBook.style.display = 'flex';
+        music.play().catch(() => {});
+      }, 700);
+    });
+
+    function openModal(el) {
+      const modal = document.getElementById('modal');
+      modal.querySelector('.modal-content').innerHTML = el.innerHTML;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+</div>
+</body>
+</html>
